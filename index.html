@@ -8,143 +8,647 @@
   :root {
     --primary: #0f4c81;
     --primary-2: #1967d2;
+    --accent: #0ea5e9;
+    --ai-grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #2563eb 100%);
     --bg: #f1f5f9;
     --card: #ffffff;
     --text: #0f172a;
-    --muted: #475569;
-    --border: #cbd5e1;
-    --ok: #137333;
-    --ok-bg: #e6f4ea;
-    --warn: #b06000;
-    --warn-bg: #fef7e0;
-    --err: #c5221f;
-    --err-bg: #fce8e6;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.14);
   }
-  * { box-sizing: border-box; }
-  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); margin: 0; padding: 14px; color: var(--text); }
 
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    padding: 16px 16px 88px;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .app-shell {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
   .site-header {
-    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    background: linear-gradient(135deg, #0b3960 0%, #155799 55%, #1967d2 100%);
     color: #fff;
-    padding: 14px 16px;
+    padding: 12px 16px;
     border-radius: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    box-shadow: 0 3px 10px rgba(15, 76, 129, 0.22);
+    gap: 12px;
+    box-shadow: 0 6px 20px rgba(15, 76, 129, 0.25);
   }
-  .brand-box h1 { margin: 0; font-size: 1.16rem; }
-  .brand-box p { margin: 2px 0 0; font-size: 0.78rem; opacity: 0.92; }
-  .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .credit-pill { background: rgba(255,255,255,0.18); padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
-  .net-pill { padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: var(--ok-bg); color: var(--ok); }
-  .net-pill.offline { background: var(--warn-bg); color: var(--warn); }
+  .brand-box h1 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+  .brand-box p {
+    margin: 3px 0 0;
+    font-size: 0.78rem;
+    opacity: 0.88;
+    font-weight: 500;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
 
-  .card {
-    background: var(--card);
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-1px);
+  }
+  .icon-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* SEARCH & SUB-BAR */
+  .toolbar {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 17px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    padding: 11px 14px 11px 38px;
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 15px;
-    margin-top: 12px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-  }
-  .card h2 { margin: 0 0 10px; font-size: 1rem; color: var(--primary); }
-
-  .mode-switch { display: flex; gap: 10px; }
-  .mode-btn {
-    flex: 1;
-    padding: 12px 10px;
-    border: 2px solid var(--border);
-    background: #f8fafc;
-    border-radius: 10px;
+    background: var(--card);
     font-size: 0.92rem;
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus {
+    border-color: var(--primary-2);
+  }
+  .refresh-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .refresh-btn:hover {
+    background: #f8fafc;
+  }
+
+  /* SECTION HEADER */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 2px 12px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 0.84rem;
     font-weight: 800;
     color: var(--muted);
-    cursor: pointer;
-    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
   }
-  .mode-btn.active { border-color: var(--primary); background: #e8f0fe; color: var(--primary); }
+  .badge-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .source-tag {
+    background: #e2e8f0;
+    color: #334155;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .count-badge {
+    background: var(--primary);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+  }
 
-  .mode-panel { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
-  label { display: block; font-size: 0.84rem; font-weight: 700; margin: 8px 0 5px; color: #334155; }
-  input[type="text"], input[type="file"] { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; background: #fff; }
+  /* TOOLS GRID */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .tool-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary-2);
+  }
+  .tool-card.offline-card::before {
+    background: #16a34a;
+  }
+  .tool-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 76, 129, 0.12);
+    border-color: #cbd5e1;
+  }
+  .tool-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .tool-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: var(--primary-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+  .offline-card .tool-icon {
+    background: #f0fdf4;
+    color: #16a34a;
+  }
+  .tool-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    word-break: break-word;
+  }
+  .tool-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary-2);
+  }
+  .offline-card .tool-footer {
+    color: #16a34a;
+  }
 
-  .btn {
-    display: inline-block;
-    width: 100%;
-    padding: 12px;
+  .empty-box {
+    background: var(--card);
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .footer-credit {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* FLOATING AI BUILDER BUTTON (ONLY VISIBLE WHEN ADMIN UNLOCKED) */
+  .ai-fab {
+    display: none;
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    z-index: 8500;
+    background: var(--ai-grad);
+    color: #fff;
     border: none;
-    border-radius: 8px;
-    font-size: 0.94rem;
+    border-radius: 999px;
+    padding: 9px 15px;
+    font-size: 0.82rem;
     font-weight: 800;
     cursor: pointer;
-    margin-top: 10px;
-    text-align: center;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.42);
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-ok { background: #1e8e3e; color: #fff; }
-  .btn-sec { background: #475569; color: #fff; font-size: 0.84rem; padding: 9px; }
+  .ai-fab:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 14px 30px rgba(79, 70, 229, 0.5);
+  }
+  .ai-fab svg {
+    width: 19px;
+    height: 19px;
+  }
 
-  .upload-box {
-    margin-top: 14px;
-    padding: 12px;
-    border: 2px dashed #93c5fd;
-    border-radius: 10px;
+  /* MODALS / SHEETS */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    z-index: 9000;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 16px;
+    }
+  }
+  .settings-sheet {
+    background: var(--card);
+    width: 100%;
+    max-width: 540px;
+    max-height: 92vh;
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    animation: slideUp 0.22s ease;
+  }
+  .ai-sheet {
+    max-width: 680px;
+  }
+  @media (min-width: 640px) {
+    .settings-sheet {
+      border-radius: 18px;
+    }
+  }
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .sheet-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     background: #f8fafc;
   }
-  .upload-box h3 { margin: 0 0 6px; font-size: 0.92rem; color: var(--primary); }
+  .ai-sheet .sheet-header {
+    background: var(--ai-grad);
+    color: #fff;
+    border-bottom: none;
+  }
+  .sheet-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .close-btn {
+    background: rgba(148, 163, 184, 0.25);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sheet-body {
+    padding: 18px 20px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .setting-group {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    background: #fff;
+  }
+  .setting-group-title {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 0 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .mode-switch {
+    display: flex;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .mode-btn {
+    flex: 1;
+    padding: 10px 8px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mode-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin: 8px 0 6px;
+    color: #334155;
+  }
+  input[type="text"], input[type="password"], input[type="file"], select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+  }
+  input[type="text"]:focus, input[type="password"]:focus, select:focus, textarea:focus {
+    border-color: var(--primary-2);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 88px;
+    line-height: 1.45;
+  }
+
+  .helper-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-ai { background: var(--ai-grad); color: #fff; }
+  .btn-ok { background: #16a34a; color: #fff; }
+  .btn-sec { background: #475569; color: #fff; }
+  .btn-outline { background: #f8fafc; color: var(--text); border: 1px solid #cbd5e1; }
+
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-row .btn {
+    flex: 1;
+    min-width: 135px;
+  }
 
   .status-pill {
     display: none;
-    margin-top: 8px;
-    padding: 6px 10px;
+    margin-top: 10px;
+    padding: 8px 11px;
     border-radius: 8px;
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: 600;
     background: var(--ok-bg);
     color: var(--ok);
     word-break: break-word;
   }
   .status-pill.warn { background: var(--warn-bg); color: var(--warn); }
   .status-pill.err { background: var(--err-bg); color: var(--err); }
-  .hint { font-size: 0.78rem; color: var(--muted); margin-top: 6px; line-height: 1.35; }
 
-  .section-head { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 8px; }
-  .section-head h2 { margin: 0; font-size: 0.88rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-  .count-badge { background: var(--primary); color: #fff; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
-
-  .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
-  .tool-btn-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 5px solid #1e8e3e;
+  /* COLLAPSIBLE BOX INSIDE ADMIN */
+  details.adv-box {
+    border: 1px solid #e2e8f0;
     border-radius: 10px;
-    padding: 14px;
-    text-align: left;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  details.adv-box summary {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text);
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    user-select: none;
+  }
+
+  /* PROVIDER TABS IN AI CONFIG */
+  .provider-box {
+    margin-top: 10px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+  }
+
+  /* ADMIN LOCK / UNLOCKED AREA */
+  .admin-lock-row {
+    display: flex;
+    gap: 8px;
+  }
+  .admin-lock-row input {
+    flex: 1;
+  }
+  .admin-lock-row .btn {
+    width: auto;
+    margin-top: 0;
+    padding: 0 16px;
+  }
+  .admin-panel {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    flex-direction: column;
+    gap: 12px;
+  }
+  .admin-subcard {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .admin-subcard h4 {
+    margin: 0 0 8px;
+    font-size: 0.86rem;
+    color: var(--text);
+  }
+  .folder-list {
+    margin-top: 10px;
     display: flex;
     flex-direction: column;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .folder-item {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
   }
-  .tool-btn-card.online-card { border-left-color: var(--primary); }
-  .tool-title { font-size: 1.02rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
-  .tool-meta { font-size: 0.76rem; color: var(--muted); word-break: break-all; }
-  .tool-run { margin-top: 10px; font-size: 0.8rem; font-weight: 800; color: #1e8e3e; }
-  .online-card .tool-run { color: var(--primary); }
-
-  .empty-box {
-    background: var(--card);
-    border: 1px dashed var(--border);
-    border-radius: 10px;
-    padding: 20px;
-    text-align: center;
+  .folder-item-info {
+    overflow: hidden;
+  }
+  .folder-item-name {
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .folder-item-meta {
+    font-size: 0.72rem;
     color: var(--muted);
-    font-size: 0.86rem;
+  }
+  .mini-run-btn {
+    background: #eff6ff;
+    color: var(--primary-2);
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
   }
 
+  /* AI RESULT BOX */
+  .ai-output-card {
+    display: none;
+    background: #f8fafc;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .ai-file-badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .ai-preview-box {
+    width: 100%;
+    height: 240px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #fff;
+    margin-top: 8px;
+  }
+
+  /* FULL-SCREEN RUNNER */
   #runnerModal {
     display: none;
     position: fixed;
@@ -156,94 +660,310 @@
   .runner-bar {
     background: var(--primary);
     color: #fff;
-    padding: 9px 14px;
+    padding: 10px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
   }
-  .runner-bar span { font-weight: 800; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .runner-bar span {
+    font-weight: 700;
+    font-size: 0.94rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .runner-back {
     background: #fff;
     color: var(--primary);
     border: none;
-    border-radius: 6px;
-    padding: 6px 12px;
+    border-radius: 8px;
+    padding: 6px 13px;
     font-weight: 800;
     font-size: 0.82rem;
     cursor: pointer;
     flex-shrink: 0;
   }
-  #runnerFrame { flex: 1; width: 100%; border: none; }
+  #runnerFrame {
+    flex: 1;
+    width: 100%;
+    border: none;
+  }
 </style>
 </head>
 <body>
 
-<div class="site-header">
-  <div class="brand-box">
-    <h1>Vikas Saini — Tool Launcher</h1>
-    <p>Select Storage Source &rarr; Auto-Scan .HTML Tools &rarr; Run Directly</p>
+<div class="app-shell">
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="brand-box">
+      <h1>Smart Tool Launcher</h1>
+      <p>Vikas Saini &bull; Instant Workspace</p>
+    </div>
+    <div class="header-right">
+      <button type="button" class="icon-btn" onclick="openSettings()" title="Settings &amp; Tools Manager" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- SEARCH & REFRESH BAR -->
+  <div class="toolbar">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="toolSearchInput" class="search-input" placeholder="Search tools..." oninput="renderToolsForCurrentMode()">
+    </div>
+    <button type="button" class="refresh-btn" onclick="refreshCurrentSource()" title="Sync / Refresh">
+      &#8635; Sync
+    </button>
   </div>
-  <div class="header-right">
-    <span id="netStatus" class="net-pill">Online</span>
-    <div class="credit-pill">Generated by Vikas Saini</div>
+
+  <!-- TOOLS LIST HEADER -->
+  <div class="section-head">
+    <h2 id="listHeading">Available Tools</h2>
+    <div class="badge-group">
+      <span class="source-tag" id="activeSourceBadge">Cloud Drive</span>
+      <span class="count-badge" id="toolCount">0</span>
+    </div>
   </div>
+
+  <!-- TOOLS GRID CONTAINER -->
+  <div id="toolsContainer">
+    <div class="empty-box">Loading tools...</div>
+  </div>
+
+  <div class="footer-credit">Generated by Vikas Saini</div>
 </div>
 
-<div class="card">
-  <h2>1. Select Storage Option</h2>
-  <div class="mode-switch">
-    <button type="button" id="btnModeOffline" class="mode-btn active" onclick="setStorageMode('offline')">
-      Offline (Phone Folder)
-    </button>
-    <button type="button" id="btnModeOnline" class="mode-btn" onclick="setStorageMode('online')">
-      Online (Drive Bridge URL)
-    </button>
-  </div>
+<!-- FLOATING AI BUILDER BUTTON (APPEARS ONLY AFTER ADMIN UNLOCK) -->
+<button type="button" id="aiFloatingBtn" class="ai-fab" onclick="openAiStudio()" title="Open AI Tool Builder">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
+  </svg>
+  <span>AI Builder</span>
+</button>
 
-  <!-- OFFLINE MODE -->
-  <div id="panelOffline" class="mode-panel">
-    <label>Select Local Phone / Device Folder Containing Your .HTML Tools</label>
-    <input type="file" id="folderPicker" webkitdirectory directory multiple style="display:none;">
-    <input type="file" id="multiHtmlPicker" accept=".html,.htm" multiple style="display:none;">
+<!-- SETTINGS MODAL -->
+<div id="settingsModal" class="modal-backdrop" onclick="handleBackdropClick(event, 'settingsModal')">
+  <div class="settings-sheet">
+    <div class="sheet-header">
+      <h3>&#9881;&#65039; Launcher Settings</h3>
+      <button type="button" class="close-btn" onclick="closeSettings()" aria-label="Close">&times;</button>
+    </div>
 
-    <button type="button" class="btn btn-ok" onclick="pickOfflineFolder()">Select Phone Storage Folder</button>
-    <button type="button" class="btn btn-sec" onclick="document.getElementById('multiHtmlPicker').click()">Or Select Multiple .HTML Files</button>
+    <div class="sheet-body">
+      <!-- 1. SOURCE & LOCAL FOLDER SCANNER -->
+      <div class="setting-group">
+        <div class="setting-group-title">1. Tool Source &amp; Local Folder</div>
+        <div class="mode-switch">
+          <button type="button" id="btnModeOnline" class="mode-btn active" onclick="setStorageMode('online')">
+            Online (Cloud)
+          </button>
+          <button type="button" id="btnModeOffline" class="mode-btn" onclick="setStorageMode('offline')">
+            Local Folder
+          </button>
+        </div>
 
-    <div id="offlineStatus" class="status-pill"></div>
-  </div>
+        <!-- OFFLINE / LOCAL FOLDER CONTROLS -->
+        <div id="panelOffline" style="display:none; margin-top:12px;">
+          <input type="file" id="folderPicker" webkitdirectory directory multiple style="display:none;">
+          <input type="file" id="multiHtmlPicker" accept=".html,.htm" multiple style="display:none;">
 
-  <!-- ONLINE MODE -->
-  <div id="panelOnline" class="mode-panel" style="display:none;">
-    <label>Google Apps Script Web App URL (Ending in /exec)</label>
-    <input type="text" id="onlineUrlInput" value="https://script.google.com/macros/s/AKfycbzEnLsbMSopFXv9WGSSAcMde-eBVoifijnmvTtJAOmfS6jZc0nhHf8LGm2YOtEr04uY6g/exec">
-    <button type="button" class="btn btn-primary" onclick="scanOnlineDriveFolder()">Save &amp; Scan Drive Folder .HTML Files</button>
-    <div id="onlineStatus" class="status-pill"></div>
+          <button type="button" class="btn btn-ok" onclick="pickOfflineFolder()">&#128193; Scan Local Device Folder</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('multiHtmlPicker').click()">Select Individual Files</button>
+          <div id="offlineStatus" class="status-pill"></div>
+        </div>
 
-    <!-- UPLOAD NEW .HTML FILE DIRECTLY TO THE DRIVE FOLDER ATTACHED TO APPS SCRIPT -->
-    <div class="upload-box">
-      <h3>Upload New .HTML Tool to Attached Drive Folder</h3>
-      <label style="margin-top:0;">Select New .HTML File</label>
-      <input type="file" id="newDriveHtmlFile" accept=".html,.htm">
-      <button type="button" class="btn btn-ok" onclick="uploadHtmlToDriveFolder()">Upload .HTML File to Drive Folder</button>
-      <div id="uploadDriveStatus" class="status-pill"></div>
-      <div class="hint">
-        Uploads the selected <b>.html</b> file straight into the Google Drive folder connected to your Apps Script URL above, caches it locally, and refreshes your tool list.
+        <!-- ONLINE CLOUD CONTROLS -->
+        <div id="panelOnline" style="margin-top:12px;">
+          <button type="button" class="btn btn-primary" onclick="scanOnlineDriveFolder()">&#8635; Scan Cloud Tools Now</button>
+          <div id="onlineStatus" class="status-pill"></div>
+        </div>
+      </div>
+
+      <!-- 2. PASSWORD-PROTECTED ADMIN SECTION -->
+      <div class="setting-group">
+        <div class="setting-group-title">2. Admin Controls (Protected)</div>
+        <div id="adminLockBox">
+          <label for="adminPassInput" style="margin-top:0;">Enter Admin Password to Unlock Admin &amp; AI Builder</label>
+          <div class="admin-lock-row">
+            <input type="password" id="adminPassInput" placeholder="Enter password..." onkeydown="if(event.key==='Enter') unlockAdmin()">
+            <button type="button" class="btn btn-primary" onclick="unlockAdmin()">Unlock</button>
+          </div>
+          <div id="adminAuthStatus" class="status-pill err"></div>
+        </div>
+
+        <!-- UNLOCKED ADMIN PANEL (ONLY VISIBLE AFTER PASSWORD 'up420') -->
+        <div id="adminUnlockedPanel" class="admin-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.78rem; font-weight:800; color:var(--ok);">&#128275; Admin &amp; AI Unlocked</span>
+            <button type="button" class="mini-run-btn" style="background:#fee2e2; color:#b91c1c; border-color:#fecaca;" onclick="lockAdmin()">Lock</button>
+          </div>
+
+          <!-- QUICK LAUNCH AI BUILDER -->
+          <button type="button" class="btn btn-ai" style="margin-top:0;" onclick="closeSettings(); openAiStudio();">
+            &#10024; Open AI Tool Builder Studio
+          </button>
+
+          <!-- DEFAULT SCRIPT CONFIGURATION (HIDDEN INSIDE ADMIN LOCK) -->
+          <details class="adv-box">
+            <summary>&#9881; Default Script Configuration</summary>
+            <label for="onlineUrlInput">Apps Script Web App URL</label>
+            <input type="text" id="onlineUrlInput">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="saveCustomScriptUrl()">Save URL</button>
+              <button type="button" class="btn btn-outline" onclick="resetDefaultScriptUrl()">Reset Default</button>
+            </div>
+          </details>
+
+          <!-- UPLOAD NEW TOOL -->
+          <div class="admin-subcard">
+            <h4>Upload Tool to Script Folder</h4>
+            <input type="file" id="newDriveHtmlFile" accept=".html,.htm">
+            <button type="button" class="btn btn-ok" onclick="uploadHtmlToDriveFolder()">Upload Tool to Cloud</button>
+            <div id="uploadDriveStatus" class="status-pill"></div>
+          </div>
+
+          <!-- VIEW INSIDE SCRIPT FOLDER -->
+          <div class="admin-subcard">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h4 style="margin:0;">Inside Script Folder</h4>
+              <button type="button" class="mini-run-btn" onclick="loadScriptFolderContents()">Refresh List</button>
+            </div>
+            <div id="scriptFolderInfo" style="font-size:0.76rem; color:var(--muted); margin-top:4px;"></div>
+            <div id="scriptFolderList" class="folder-list">
+              <div style="font-size:0.8rem; color:var(--muted); padding:8px 0;">Loading folder contents...</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-<div class="section-head">
-  <h2 id="listHeading">Detected .HTML Tools</h2>
-  <span class="count-badge" id="toolCount">0</span>
+<!-- AI TOOL BUILDER STUDIO MODAL -->
+<div id="aiStudioModal" class="modal-backdrop" onclick="handleBackdropClick(event, 'aiStudioModal')">
+  <div class="settings-sheet ai-sheet">
+    <div class="sheet-header">
+      <h3>&#10024; AI Tool Builder &amp; Versioning Studio</h3>
+      <button type="button" class="close-btn" onclick="closeAiStudio()" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="sheet-body">
+      <!-- MULTI-PROVIDER FREE AI API & TRAINING CONFIG -->
+      <details class="adv-box" id="aiConfigDetails">
+        <summary>&#129504; Free AI Providers, Models &amp; Training Rules</summary>
+
+        <label for="aiPrimaryProvider">Primary Free AI Provider</label>
+        <select id="aiPrimaryProvider" onchange="updateProviderConfigView()">
+          <option value="openrouter">OpenRouter Free Router (Auto-Picks Strong Free Models)</option>
+          <option value="groq">Groq Free Tier (Ultra-Fast Llama 3.3 70B / Qwen3)</option>
+          <option value="gemini">Google Gemini Free Tier (Gemini 3.8 Flash)</option>
+        </select>
+        <div class="helper-note">
+          Tip: Add keys for 2 or 3 providers below. If your primary provider hits a rate limit or traffic spike, the launcher automatically switches to your other configured free APIs!
+        </div>
+
+        <!-- OPENROUTER SETTINGS -->
+        <div class="provider-box" id="cfgBox_openrouter">
+          <strong style="font-size:0.82rem; color:var(--primary);">OpenRouter API (openrouter.ai — No Card Required)</strong>
+          <label for="openrouterKeyInput">OpenRouter API Key</label>
+          <input type="password" id="openrouterKeyInput" placeholder="sk-or-v1-...">
+          <label for="openrouterModelInput">OpenRouter Free Model ID</label>
+          <input type="text" id="openrouterModelInput" value="openrouter/free" placeholder="openrouter/free or nvidia/nemotron-3-ultra-550b-a55b:free">
+          <div class="helper-note">Default <code>openrouter/free</code> automatically routes to top available free coding models (Nemotron 3 Ultra, Gemma 4 31B, Qwen3.8).</div>
+        </div>
+
+        <!-- GROQ SETTINGS -->
+        <div class="provider-box" id="cfgBox_groq" style="display:none;">
+          <strong style="font-size:0.82rem; color:var(--primary);">Groq API (console.groq.com — No Card Required)</strong>
+          <label for="groqKeyInput">Groq API Key</label>
+          <input type="password" id="groqKeyInput" placeholder="gsk_...">
+          <label for="groqModelInput">Groq Free Model ID</label>
+          <input type="text" id="groqModelInput" value="llama-3.3-70b-versatile" placeholder="llama-3.3-70b-versatile or openai/gpt-oss-120b">
+          <div class="helper-note">Recommended: <code>llama-3.3-70b-versatile</code> or <code>openai/gpt-oss-120b</code> for complex single-file HTML apps.</div>
+        </div>
+
+        <!-- GEMINI SETTINGS -->
+        <div class="provider-box" id="cfgBox_gemini" style="display:none;">
+          <strong style="font-size:0.82rem; color:var(--primary);">Google Gemini API (aistudio.google.com — Free Tier)</strong>
+          <label for="geminiApiKeyInput">Gemini API Key</label>
+          <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy...">
+          <label for="geminiModelInput">Gemini Model ID</label>
+          <input type="text" id="geminiModelInput" value="gemini-3.8-flash" placeholder="gemini-3.8-flash">
+        </div>
+
+        <label for="aiSystemTrainingInput">Custom Training Rules / UI Style Guide</label>
+        <textarea id="aiSystemTrainingInput" rows="4"></textarea>
+        <button type="button" class="btn btn-primary" onclick="saveAiConfig()">Save API Keys &amp; Training Rules</button>
+      </details>
+
+      <!-- BUILD MODE: NEW TOOL vs SUCCESSOR VERSION -->
+      <div class="setting-group" style="margin:0;">
+        <div class="mode-switch">
+          <button type="button" id="btnAiNew" class="mode-btn active" onclick="setAiBuildMode('new')">
+            + Create New Tool (v1)
+          </button>
+          <button type="button" id="btnAiUpgrade" class="mode-btn" onclick="setAiBuildMode('upgrade')">
+            &#8593; Upgrade Existing (v+1)
+          </button>
+        </div>
+
+        <!-- NEW TOOL INPUTS -->
+        <div id="aiNewPanel" style="margin-top:10px;">
+          <label for="aiNewToolName">New Tool Name</label>
+          <input type="text" id="aiNewToolName" placeholder="e.g. Photo Tagger" oninput="updatePredictedFilename()">
+        </div>
+
+        <!-- UPGRADE EXISTING TOOL INPUTS -->
+        <div id="aiUpgradePanel" style="display:none; margin-top:10px;">
+          <label for="aiExistingToolSelect">Select Existing Tool to Upgrade</label>
+          <select id="aiExistingToolSelect" onchange="updatePredictedFilename()"></select>
+        </div>
+
+        <div style="margin-top:8px; font-size:0.78rem; color:var(--muted);">
+          Target Version Name: <strong id="aiTargetNameLabel" style="color:var(--primary);">Custom Tool v1</strong>
+        </div>
+
+        <label for="aiPromptInput">Describe What the Tool Should Do (or What to Update)</label>
+        <textarea id="aiPromptInput" placeholder="Example: Create a photo tagger tool with a button to directly launch the camera and another option to choose a photo from gallery, add image name and notes, search saved photos, and clear the list with a confirmation popup."></textarea>
+
+        <button type="button" id="btnRunAiGenerate" class="btn btn-ai" onclick="generateToolWithAi()">
+          &#10024; Build Tool with AI
+        </button>
+        <div id="aiGenStatus" class="status-pill"></div>
+      </div>
+
+      <!-- GENERATED OUTPUT: PREVIEW + 2 EXPORT OPTIONS (DOWNLOAD FILE OR UPLOAD TO SERVER) -->
+      <div id="aiOutputCard" class="ai-output-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <span class="ai-file-badge" id="aiGeneratedTitleBadge">Ready: Custom Tool v1</span>
+          <button type="button" class="mini-run-btn" onclick="openGeneratedFullscreen()">Full Screen Test</button>
+        </div>
+
+        <iframe id="aiPreviewFrame" class="ai-preview-box" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals"></iframe>
+
+        <div class="btn-row" style="margin-top:10px;">
+          <button type="button" class="btn btn-outline" onclick="downloadGeneratedHtml()">
+            &#11015;&#65039; Download to File
+          </button>
+          <button type="button" class="btn btn-ok" onclick="uploadGeneratedToServer()">
+            &#9729;&#65039; Upload to Online Server
+          </button>
+        </div>
+        <div id="aiExportStatus" class="status-pill"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div id="toolsContainer">
-  <div class="empty-box">No .HTML tools loaded yet.</div>
-</div>
-
-<!-- SAME-SCREEN FULL-SCREEN EXECUTOR -->
+<!-- FULL-SCREEN TOOL EXECUTOR -->
 <div id="runnerModal">
   <div class="runner-bar">
     <span id="runnerTitle">Running Tool</span>
@@ -253,10 +973,25 @@
 </div>
 
 <script>
-const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEnLsbMSopFXv9WGSSAcMde-eBVoifijnmvTtJAOmfS6jZc0nhHf8LGm2YOtEr04uY6g/exec";
-const DB_NAME = "VikasFolderScannerDB_v4";
+const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/library/d/11ZZ9ZxxDZgv_CUYh0hRowrsVf4kbGej2z2hNQdeIFpJ_xA7e-LNxwSbc/8";
+const ADMIN_PASS = "up420";
+const DB_NAME = "VikasFolderScannerDB_v5";
 const DB_VER = 1;
+
+const DEFAULT_AI_TRAINING = `You are an expert front-end engineer building single-file, self-contained HTML5 web tools for Vikas Saini.
+Rules:
+1. Output ONLY valid, complete HTML starting with <!DOCTYPE html> and ending with </html>. Do not wrap in markdown code fences or include explanations.
+2. Put all CSS inside <style> and all JavaScript inside <script>. Zero external CDN dependencies so the tool works 100% offline.
+3. Design a clean, modern, mobile-first UI (max-width container, rounded cards, clear typography, high-contrast buttons, responsive grid, #0f4c81 primary accent).
+4. Include helpful input validation, clear result cards, confirmation prompts for destructive actions, reset button, and localStorage/IndexedDB state persistence where useful.
+5. When upgrading an existing tool, preserve all existing working features and apply the requested enhancements cleanly.`;
+
 let db = null;
+let isAdminUnlocked = false;
+let aiBuildMode = "new";
+let lastGeneratedHtml = "";
+let lastGeneratedFileName = "";
+let lastGeneratedCleanTitle = "";
 
 function openDB() {
   return new Promise((resolve, reject) => {
@@ -305,9 +1040,45 @@ function idbReplaceAll(store, items) {
 
 function setPill(id, text, kind) {
   const el = document.getElementById(id);
-  el.style.display = "inline-block";
+  if (!el) return;
+  el.style.display = "block";
   el.className = "status-pill" + (kind ? " " + kind : "");
   el.textContent = text;
+}
+
+function cleanDisplayName(rawName) {
+  return String(rawName || "")
+    .replace(/\.html?$/i, "")
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\b\w/g, c => c.toUpperCase())
+    .trim();
+}
+
+function slugifyFileName(name) {
+  return String(name || "custom-tool")
+    .replace(/\.html?$/i, "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "custom-tool";
+}
+
+function computeNextVersionInfo(baseRawName, isUpgrade) {
+  const withoutExt = String(baseRawName || "custom-tool").replace(/\.html?$/i, "").trim();
+  const verMatch = withoutExt.match(/(.*?)[-_ ]*v(\d+)$/i);
+  if (verMatch) {
+    const stem = slugifyFileName(verMatch[1] || "tool");
+    const currentNum = parseInt(verMatch[2], 10) || 1;
+    const nextNum = isUpgrade ? currentNum + 1 : currentNum;
+    const fileName = `${stem}-v${nextNum}.html`;
+    return { fileName, cleanTitle: cleanDisplayName(fileName) };
+  } else {
+    const stem = slugifyFileName(withoutExt);
+    const nextNum = isUpgrade ? 2 : 1;
+    const fileName = `${stem}-v${nextNum}.html`;
+    return { fileName, cleanTitle: cleanDisplayName(fileName) };
+  }
 }
 
 function getActiveScriptUrl() {
@@ -315,12 +1086,498 @@ function getActiveScriptUrl() {
   const savedVal = (localStorage.getItem("vikasOnlineScriptUrl") || "").trim();
   const chosen = inputVal || savedVal || DEFAULT_SCRIPT_URL;
   localStorage.setItem("vikasOnlineScriptUrl", chosen);
-  const hubCfg = JSON.parse(localStorage.getItem("vikasHubConfig") || "{}");
-  hubCfg.endpoint = chosen;
-  localStorage.setItem("vikasHubConfig", JSON.stringify(hubCfg));
   return chosen;
 }
 
+function saveCustomScriptUrl() {
+  const val = (document.getElementById("onlineUrlInput").value || "").trim();
+  if (!val) return resetDefaultScriptUrl();
+  localStorage.setItem("vikasOnlineScriptUrl", val);
+  setPill("onlineStatus", "Custom script URL saved.", "");
+  scanOnlineDriveFolder();
+}
+
+function resetDefaultScriptUrl() {
+  document.getElementById("onlineUrlInput").value = DEFAULT_SCRIPT_URL;
+  localStorage.setItem("vikasOnlineScriptUrl", DEFAULT_SCRIPT_URL);
+  setPill("onlineStatus", "Default script URL restored.", "");
+  scanOnlineDriveFolder();
+}
+
+/* MODAL CONTROLS */
+function openSettings() {
+  document.getElementById("settingsModal").style.display = "flex";
+}
+
+function closeSettings() {
+  document.getElementById("settingsModal").style.display = "none";
+}
+
+async function openAiStudio() {
+  if (!isAdminUnlocked) return;
+  try {
+    const res = await fetch("ai-tool-builder-v3.html", { cache: "no-store" });
+    if (res.ok) {
+      const studioCode = await res.text();
+      if (studioCode.toLowerCase().includes("<html")) {
+        document.getElementById("runnerTitle").textContent = "AI Tool Builder Studio";
+        const frame = document.getElementById("runnerFrame");
+        frame.removeAttribute("src");
+        frame.srcdoc = studioCode;
+        document.getElementById("runnerModal").style.display = "flex";
+        return;
+      }
+    }
+  } catch (e) {}
+  populateUpgradeToolDropdown();
+  updatePredictedFilename();
+  document.getElementById("aiStudioModal").style.display = "flex";
+}
+
+function closeAiStudio() {
+  document.getElementById("aiStudioModal").style.display = "none";
+}
+
+function handleBackdropClick(e, modalId) {
+  if (e.target.id === modalId) {
+    document.getElementById(modalId).style.display = "none";
+  }
+}
+
+/* PASSWORD ADMIN UNLOCK */
+function unlockAdmin() {
+  const input = document.getElementById("adminPassInput");
+  const authPill = document.getElementById("adminAuthStatus");
+  if (input.value.trim() === ADMIN_PASS) {
+    isAdminUnlocked = true;
+    input.value = "";
+    authPill.style.display = "none";
+    document.getElementById("adminLockBox").style.display = "none";
+    document.getElementById("adminUnlockedPanel").style.display = "flex";
+    document.getElementById("aiFloatingBtn").style.display = "inline-flex";
+    loadScriptFolderContents();
+  } else {
+    setPill("adminAuthStatus", "Incorrect password.", "err");
+  }
+}
+
+function lockAdmin() {
+  isAdminUnlocked = false;
+  document.getElementById("adminUnlockedPanel").style.display = "none";
+  document.getElementById("adminLockBox").style.display = "block";
+  document.getElementById("aiFloatingBtn").style.display = "none";
+  document.getElementById("adminPassInput").value = "";
+  closeAiStudio();
+}
+
+/* AI STUDIO MULTI-PROVIDER LOGIC */
+function updateProviderConfigView() {
+  const selected = document.getElementById("aiPrimaryProvider").value;
+  ["openrouter", "groq", "gemini"].forEach(p => {
+    const box = document.getElementById("cfgBox_" + p);
+    if (box) box.style.display = (p === selected) ? "block" : "none";
+  });
+}
+
+function saveAiConfig() {
+  const primary = document.getElementById("aiPrimaryProvider").value;
+  const orKey = (document.getElementById("openrouterKeyInput").value || "").trim();
+  const orModel = (document.getElementById("openrouterModelInput").value || "").trim() || "openrouter/free";
+  const groqKey = (document.getElementById("groqKeyInput").value || "").trim();
+  const groqModel = (document.getElementById("groqModelInput").value || "").trim() || "llama-3.3-70b-versatile";
+  const gemKey = (document.getElementById("geminiApiKeyInput").value || "").trim();
+  const gemModel = (document.getElementById("geminiModelInput").value || "").trim() || "gemini-3.8-flash";
+  const sys = (document.getElementById("aiSystemTrainingInput").value || "").trim() || DEFAULT_AI_TRAINING;
+
+  localStorage.setItem("vikasAiPrimaryProvider", primary);
+  localStorage.setItem("vikasOpenRouterKey", orKey);
+  localStorage.setItem("vikasOpenRouterModel", orModel);
+  localStorage.setItem("vikasGroqKey", groqKey);
+  localStorage.setItem("vikasGroqModel", groqModel);
+  localStorage.setItem("vikasGeminiApiKey", gemKey);
+  localStorage.setItem("vikasGeminiModel", gemModel);
+  localStorage.setItem("vikasAiSystemTraining", sys);
+
+  setPill("aiGenStatus", "AI provider keys & training rules saved.", "");
+}
+
+function setAiBuildMode(mode) {
+  aiBuildMode = mode;
+  document.getElementById("btnAiNew").classList.toggle("active", mode === "new");
+  document.getElementById("btnAiUpgrade").classList.toggle("active", mode === "upgrade");
+  document.getElementById("aiNewPanel").style.display = (mode === "new") ? "block" : "none";
+  document.getElementById("aiUpgradePanel").style.display = (mode === "upgrade") ? "block" : "none";
+  if (mode === "upgrade") populateUpgradeToolDropdown();
+  updatePredictedFilename();
+}
+
+async function populateUpgradeToolDropdown() {
+  const select = document.getElementById("aiExistingToolSelect");
+  const online = await idbGetAll("online_tools");
+  const offline = await idbGetAll("offline_tools");
+  const combined = [
+    ...online.map(t => ({ ...t, source: "online" })),
+    ...offline.map(t => ({ ...t, source: "offline" }))
+  ];
+
+  select.innerHTML = "";
+  if (combined.length === 0) {
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = "No existing tools scanned yet";
+    select.appendChild(opt);
+    return;
+  }
+
+  combined.forEach((t, idx) => {
+    const opt = document.createElement("option");
+    opt.value = JSON.stringify({ id: t.id, fileId: t.fileId || "", fileName: t.fileName, source: t.source });
+    opt.textContent = `${cleanDisplayName(t.fileName || t.title)} (${t.source === "online" ? "Cloud" : "Local"})`;
+    if (idx === 0) opt.selected = true;
+    select.appendChild(opt);
+  });
+  updatePredictedFilename();
+}
+
+function updatePredictedFilename() {
+  const label = document.getElementById("aiTargetNameLabel");
+  if (aiBuildMode === "new") {
+    const raw = document.getElementById("aiNewToolName").value.trim() || "Custom Tool";
+    const info = computeNextVersionInfo(raw, false);
+    label.textContent = info.cleanTitle;
+  } else {
+    const val = document.getElementById("aiExistingToolSelect").value;
+    if (!val) {
+      label.textContent = "Select a tool first";
+      return;
+    }
+    const parsed = JSON.parse(val);
+    const info = computeNextVersionInfo(parsed.fileName, true);
+    label.textContent = info.cleanTitle;
+  }
+}
+
+async function fetchExistingToolSource(meta) {
+  const store = meta.source === "offline" ? "offline_tools" : "online_tools";
+  const all = await idbGetAll(store);
+  const found = all.find(item => item.id === meta.id);
+  if (found && found.htmlContent) return found.htmlContent;
+
+  if (meta.source === "online" && meta.fileId && !String(meta.fileId).startsWith("up_")) {
+    const scriptUrl = getActiveScriptUrl();
+    const res = await fetch(`${scriptUrl}?action=get&fileId=${encodeURIComponent(meta.fileId)}`, { redirect: "follow" });
+    const data = await res.json();
+    if (data.status === "success" && data.htmlContent) {
+      if (found) {
+        found.htmlContent = data.htmlContent;
+        await idbPut("online_tools", found);
+      }
+      return data.htmlContent;
+    }
+  }
+  return "";
+}
+
+async function callSingleProvider(providerObj, systemPrompt, userMessage) {
+  const { name, apiKey, model } = providerObj;
+
+  if (name === "openrouter") {
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${apiKey}`,
+        "HTTP-Referer": location.origin || "https://vikassainifl15-ui.github.io",
+        "X-Title": "Vikas Saini Tool Launcher"
+      },
+      body: JSON.stringify({
+        model,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userMessage }
+        ],
+        temperature: 0.35
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || `OpenRouter HTTP ${res.status}`);
+    return data.choices?.[0]?.message?.content || "";
+  }
+
+  if (name === "groq") {
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userMessage }
+        ],
+        temperature: 0.35
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || `Groq HTTP ${res.status}`);
+    return data.choices?.[0]?.message?.content || "";
+  }
+
+  if (name === "gemini") {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: "user", parts: [{ text: userMessage }] }],
+        generationConfig: { temperature: 0.35 }
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || `Gemini HTTP ${res.status}`);
+    return data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  }
+
+  throw new Error("Unsupported provider: " + name);
+}
+
+async function generateToolWithAi() {
+  if (!isAdminUnlocked) return;
+
+  const primary = document.getElementById("aiPrimaryProvider").value;
+  const providersMap = {
+    openrouter: {
+      name: "openrouter",
+      label: "OpenRouter",
+      apiKey: (document.getElementById("openrouterKeyInput").value || localStorage.getItem("vikasOpenRouterKey") || "").trim(),
+      model: (document.getElementById("openrouterModelInput").value || localStorage.getItem("vikasOpenRouterModel") || "openrouter/free").trim()
+    },
+    groq: {
+      name: "groq",
+      label: "Groq",
+      apiKey: (document.getElementById("groqKeyInput").value || localStorage.getItem("vikasGroqKey") || "").trim(),
+      model: (document.getElementById("groqModelInput").value || localStorage.getItem("vikasGroqModel") || "llama-3.3-70b-versatile").trim()
+    },
+    gemini: {
+      name: "gemini",
+      label: "Gemini",
+      apiKey: (document.getElementById("geminiApiKeyInput").value || localStorage.getItem("vikasGeminiApiKey") || "").trim(),
+      model: (document.getElementById("geminiModelInput").value || localStorage.getItem("vikasGeminiModel") || "gemini-3.8-flash").trim()
+    }
+  };
+
+  // Build ordered queue starting with primary provider, followed by any other provider that has a saved key
+  const order = [primary, ...["openrouter", "groq", "gemini"].filter(k => k !== primary)];
+  const activeQueue = order.map(k => providersMap[k]).filter(p => p && p.apiKey);
+
+  if (activeQueue.length === 0) {
+    document.getElementById("aiConfigDetails").open = true;
+    return setPill("aiGenStatus", "Please enter and save at least one free API key (OpenRouter, Groq, or Gemini) above.", "err");
+  }
+
+  const userPrompt = (document.getElementById("aiPromptInput").value || "").trim();
+  if (!userPrompt) {
+    return setPill("aiGenStatus", "Please describe what you want the AI to build or update.", "warn");
+  }
+
+  const systemPrompt = (document.getElementById("aiSystemTrainingInput").value || "").trim() || DEFAULT_AI_TRAINING;
+
+  let targetInfo;
+  let fullUserMessage = "";
+
+  const btn = document.getElementById("btnRunAiGenerate");
+  btn.disabled = true;
+
+  try {
+    if (aiBuildMode === "new") {
+      const rawName = document.getElementById("aiNewToolName").value.trim() || "Custom Tool";
+      targetInfo = computeNextVersionInfo(rawName, false);
+      fullUserMessage = `Create a brand new standalone HTML tool titled "${targetInfo.cleanTitle}".\nRequirements:\n${userPrompt}`;
+    } else {
+      const val = document.getElementById("aiExistingToolSelect").value;
+      if (!val) throw new Error("Please select an existing tool to upgrade.");
+      const meta = JSON.parse(val);
+      targetInfo = computeNextVersionInfo(meta.fileName, true);
+      setPill("aiGenStatus", `Loading existing code & upgrading to ${targetInfo.cleanTitle}...`, "");
+      const existingCode = await fetchExistingToolSource(meta);
+      if (!existingCode) throw new Error("Could not read existing tool HTML code.");
+      fullUserMessage = `Upgrade this existing HTML tool into successor version "${targetInfo.cleanTitle}".\nRequested changes:\n${userPrompt}\n\nExisting HTML Code:\n${existingCode}`;
+    }
+
+    let rawOutput = "";
+    let usedProviderLabel = "";
+    let lastError = "";
+
+    for (let i = 0; i < activeQueue.length; i++) {
+      const prov = activeQueue[i];
+      setPill("aiGenStatus", `Building ${targetInfo.cleanTitle} via ${prov.label} (${prov.model})...`, i > 0 ? "warn" : "");
+
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          if (attempt > 1) {
+            setPill("aiGenStatus", `Retrying ${prov.label} (attempt 2/2)...`, "warn");
+            await new Promise(r => setTimeout(r, 1200));
+          }
+          const text = await callSingleProvider(prov, systemPrompt, fullUserMessage);
+          if (text && text.toLowerCase().includes("<html")) {
+            rawOutput = text;
+            usedProviderLabel = `${prov.label} • ${prov.model}`;
+            break;
+          } else {
+            throw new Error("Response did not contain valid HTML.");
+          }
+        } catch (err) {
+          lastError = `${prov.label}: ${err.message}`;
+        }
+      }
+
+      if (rawOutput) break;
+    }
+
+    if (!rawOutput) {
+      throw new Error(lastError || "All configured AI providers failed. Please check your API key or try again.");
+    }
+
+    rawOutput = rawOutput.replace(/^```html\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
+    const htmlStart = rawOutput.search(/<!doctype\s+html|<html/i);
+    if (htmlStart > 0) rawOutput = rawOutput.slice(htmlStart);
+
+    lastGeneratedHtml = rawOutput;
+    lastGeneratedFileName = targetInfo.fileName;
+    lastGeneratedCleanTitle = targetInfo.cleanTitle;
+
+    document.getElementById("aiGeneratedTitleBadge").textContent = `Ready: ${targetInfo.cleanTitle}`;
+    const preview = document.getElementById("aiPreviewFrame");
+    preview.srcdoc = rawOutput;
+    document.getElementById("aiOutputCard").style.display = "block";
+    document.getElementById("aiExportStatus").style.display = "none";
+    setPill("aiGenStatus", `${targetInfo.cleanTitle} built via ${usedProviderLabel}! Choose Download or Upload below.`, "");
+  } catch (err) {
+    setPill("aiGenStatus", "AI Error: " + err.message, "err");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function openGeneratedFullscreen() {
+  if (!lastGeneratedHtml) return;
+  document.getElementById("runnerTitle").textContent = lastGeneratedCleanTitle || "AI Preview";
+  const frame = document.getElementById("runnerFrame");
+  frame.removeAttribute("src");
+  frame.srcdoc = lastGeneratedHtml;
+  document.getElementById("runnerModal").style.display = "flex";
+}
+
+function downloadGeneratedHtml() {
+  if (!lastGeneratedHtml) return;
+  const blob = new Blob([lastGeneratedHtml], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = lastGeneratedFileName || "ai-tool-v1.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  setPill("aiExportStatus", `Downloaded "${lastGeneratedCleanTitle}" to your device.`, "");
+}
+
+async function uploadGeneratedToServer() {
+  if (!lastGeneratedHtml || !isAdminUnlocked) return;
+  const scriptUrl = getActiveScriptUrl();
+  setPill("aiExportStatus", `Uploading "${lastGeneratedCleanTitle}" to online server...`, "");
+
+  const utf8Bytes = new TextEncoder().encode(lastGeneratedHtml);
+  let binStr = "";
+  for (let i = 0; i < utf8Bytes.length; i++) binStr += String.fromCharCode(utf8Bytes[i]);
+  const base64Data = btoa(binStr);
+
+  try {
+    await fetch(scriptUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        fileName: lastGeneratedFileName,
+        mimeType: "text/html",
+        fileData: base64Data
+      })
+    });
+
+    await idbPut("online_tools", {
+      id: "on_up_" + lastGeneratedFileName,
+      fileId: "up_" + lastGeneratedFileName,
+      fileName: lastGeneratedFileName,
+      title: lastGeneratedCleanTitle,
+      htmlContent: lastGeneratedHtml
+    });
+
+    setPill("aiExportStatus", `"${lastGeneratedCleanTitle}" saved to online server & home screen!`, "");
+    renderToolsForCurrentMode();
+    setTimeout(() => {
+      scanOnlineDriveFolder();
+      loadScriptFolderContents();
+    }, 1500);
+  } catch (err) {
+    setPill("aiExportStatus", "Upload failed: " + err.message, "err");
+  }
+}
+
+/* SCRIPT FOLDER VIEWER */
+async function loadScriptFolderContents() {
+  const listEl = document.getElementById("scriptFolderList");
+  const infoEl = document.getElementById("scriptFolderInfo");
+  const scriptUrl = getActiveScriptUrl();
+
+  listEl.innerHTML = `<div style="font-size:0.8rem; color:var(--muted); padding:6px 0;">Reading folder contents...</div>`;
+
+  try {
+    const res = await fetch(`${scriptUrl}?action=list`, { redirect: "follow" });
+    const data = await res.json();
+    if (data.status !== "success") throw new Error(data.message || "Error reading folder");
+
+    const files = data.files || [];
+    infoEl.textContent = `Folder: ${data.folderName || "Script Folder"} (${files.length} item${files.length === 1 ? "" : "s"})`;
+
+    if (files.length === 0) {
+      listEl.innerHTML = `<div style="font-size:0.8rem; color:var(--muted); padding:6px 0;">Folder is empty.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = "";
+    files.forEach(f => {
+      const cleanName = cleanDisplayName(f.fileName);
+      const row = document.createElement("div");
+      row.className = "folder-item";
+      row.innerHTML = `
+        <div class="folder-item-info">
+          <div class="folder-item-name">${esc(cleanName)}</div>
+          <div class="folder-item-meta">${f.updated ? "Updated: " + esc(String(f.updated).split("T")[0]) : "Ready"}</div>
+        </div>
+        <button type="button" class="mini-run-btn">Launch</button>
+      `;
+      row.querySelector("button").onclick = () => {
+        closeSettings();
+        runOnlineDriveTool({
+          id: "on_" + f.fileId,
+          fileId: f.fileId,
+          fileName: f.fileName,
+          title: cleanName,
+          htmlContent: ""
+        });
+      };
+      listEl.appendChild(row);
+    });
+  } catch (err) {
+    infoEl.textContent = "";
+    listEl.innerHTML = `<div style="font-size:0.8rem; color:var(--err); padding:6px 0;">Unable to load folder: ${esc(err.message)}</div>`;
+  }
+}
+
+/* STORAGE MODE MANAGEMENT */
 let currentMode = localStorage.getItem("vikasLauncherMode") || "online";
 
 function setStorageMode(mode) {
@@ -336,10 +1593,15 @@ function setStorageMode(mode) {
   }
 }
 
-function formatButtonLabel(fileName) {
-  return fileName.replace(/\.html?$/i, "").replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()).trim();
+function refreshCurrentSource() {
+  if (currentMode === "online") {
+    scanOnlineDriveFolder();
+  } else {
+    renderToolsForCurrentMode();
+  }
 }
 
+/* LOCAL FOLDER SCANNING */
 function pickOfflineFolder() {
   const inp = document.getElementById("folderPicker");
   if (!("webkitdirectory" in inp)) {
@@ -351,42 +1613,44 @@ function pickOfflineFolder() {
 
 async function processSelectedFiles(fileList) {
   const htmlFiles = Array.from(fileList || []).filter(f => /\.html?$/i.test(f.name) && f.name.toLowerCase() !== "index.html");
-  if (htmlFiles.length === 0) return alert("No .html tool files found inside that folder.");
+  if (htmlFiles.length === 0) {
+    setPill("offlineStatus", "No valid tool files found in that folder.", "warn");
+    return;
+  }
 
   const firstRel = htmlFiles[0].webkitRelativePath || "";
-  const folderName = firstRel.includes("/") ? firstRel.split("/")[0] : "Selected Phone Folder";
+  const folderName = firstRel.includes("/") ? firstRel.split("/")[0] : "Local Folder";
 
   const scanned = [];
   for (let i = 0; i < htmlFiles.length; i++) {
     const f = htmlFiles[i];
     const code = await f.text();
     const titleMatch = code.match(/<title[^>]*>([^<]+)<\/title>/i);
+    const cleanTitle = titleMatch
+      ? cleanDisplayName(titleMatch[1].trim())
+      : cleanDisplayName(f.name);
+
     scanned.push({
       id: "off_" + i + "_" + f.name,
       fileName: f.name,
-      relPath: f.webkitRelativePath || f.name,
-      title: titleMatch ? titleMatch[1].trim() : formatButtonLabel(f.name),
+      title: cleanTitle,
       htmlContent: code
     });
   }
 
   await idbReplaceAll("offline_tools", scanned);
   localStorage.setItem("vikasOfflineFolderName", folderName);
-  setPill("offlineStatus", `Folder "${folderName}": Found ${scanned.length} .HTML tool(s)`, "");
-  renderToolsForCurrentMode();
+  setPill("offlineStatus", `Scanned "${folderName}": ${scanned.length} tool(s) loaded.`, "");
+  setStorageMode("offline");
 }
 
 document.getElementById("folderPicker").addEventListener("change", e => processSelectedFiles(e.target.files));
 document.getElementById("multiHtmlPicker").addEventListener("change", e => processSelectedFiles(e.target.files));
 
+/* CLOUD DRIVE SCANNING */
 async function scanOnlineDriveFolder() {
   const scriptUrl = getActiveScriptUrl();
-  if (scriptUrl.includes("drive.google.com/drive/folders")) {
-    setPill("onlineStatus", "Paste your Apps Script /exec URL (not a drive.google.com folder link).", "err");
-    return;
-  }
-
-  setPill("onlineStatus", "Scanning attached Google Drive folder for .HTML files...", "");
+  setPill("onlineStatus", "Scanning cloud folder...", "");
 
   try {
     const res = await fetch(`${scriptUrl}?action=list`, { redirect: "follow" });
@@ -395,47 +1659,49 @@ async function scanOnlineDriveFolder() {
     try {
       data = JSON.parse(rawText);
     } catch (parseErr) {
-      throw new Error("Non-JSON response (check Apps Script 'Who has access: Anyone' and new deployment version).");
+      throw new Error("Invalid response from script URL.");
     }
 
     if (data.status !== "success") {
-      throw new Error(data.message || "Apps Script returned an error.");
+      throw new Error(data.message || "Script returned an error.");
     }
 
     const existing = await idbGetAll("online_tools");
     const cacheMap = {};
     existing.forEach(item => { if (item.htmlContent) cacheMap[item.fileId] = item.htmlContent; });
 
-    const mapped = (data.files || []).map(f => ({
-      id: "on_" + f.fileId,
-      fileId: f.fileId,
-      fileName: f.fileName,
-      title: formatButtonLabel(f.fileName),
-      updated: f.updated || "",
-      htmlContent: cacheMap[f.fileId] || ""
-    }));
+    const mapped = (data.files || [])
+      .filter(f => f.fileName.toLowerCase() !== "index.html")
+      .map(f => ({
+        id: "on_" + f.fileId,
+        fileId: f.fileId,
+        fileName: f.fileName,
+        title: cleanDisplayName(f.fileName),
+        updated: f.updated || "",
+        htmlContent: cacheMap[f.fileId] || ""
+      }));
 
     await idbReplaceAll("online_tools", mapped);
-    localStorage.setItem("vikasOnlineFolderName", data.folderName || "Google Drive Folder");
-    setPill("onlineStatus", `Drive "${data.folderName}": Found ${mapped.length} .HTML tool(s)`, "");
+    localStorage.setItem("vikasOnlineFolderName", data.folderName || "Cloud Drive");
+    setPill("onlineStatus", `Synced "${data.folderName || "Cloud"}": ${mapped.length} tool(s) ready.`, "");
     renderToolsForCurrentMode();
   } catch (err) {
-    const reason = (location.protocol === "file:")
-      ? "Opened from file:// — host on GitHub Pages (https://) so browsers allow fetch()."
-      : err.message;
-    setPill("onlineStatus", `Could not reach Drive: ${reason}`, "warn");
+    setPill("onlineStatus", `Sync warning: ${err.message}`, "warn");
     renderToolsForCurrentMode();
   }
 }
 
+/* ADMIN MANUAL UPLOAD TO DRIVE */
 async function uploadHtmlToDriveFolder() {
+  if (!isAdminUnlocked) return;
   const fileInput = document.getElementById("newDriveHtmlFile");
   const file = fileInput.files[0];
-  if (!file) return alert("Please select a .html file to upload.");
-  if (!/\.html?$/i.test(file.name)) return alert("Please choose a valid .html or .htm file.");
+  if (!file) return setPill("uploadDriveStatus", "Please choose a file first.", "warn");
+  if (!/\.html?$/i.test(file.name)) return setPill("uploadDriveStatus", "Invalid file format.", "err");
 
   const scriptUrl = getActiveScriptUrl();
-  setPill("uploadDriveStatus", `Uploading "${file.name}" to Drive folder...`, "");
+  const cleanTitle = cleanDisplayName(file.name);
+  setPill("uploadDriveStatus", `Uploading "${cleanTitle}"...`, "");
 
   const htmlText = await file.text();
   const utf8Bytes = new TextEncoder().encode(htmlText);
@@ -455,24 +1721,27 @@ async function uploadHtmlToDriveFolder() {
       })
     });
 
-    const titleMatch = htmlText.match(/<title[^>]*>([^<]+)<\/title>/i);
     await idbPut("online_tools", {
       id: "on_up_" + file.name,
       fileId: "up_" + file.name,
       fileName: file.name,
-      title: titleMatch ? titleMatch[1].trim() : formatButtonLabel(file.name),
+      title: cleanTitle,
       htmlContent: htmlText
     });
 
     fileInput.value = "";
-    setPill("uploadDriveStatus", `Sent "${file.name}" to Drive folder! Refreshing list...`, "");
+    setPill("uploadDriveStatus", `"${cleanTitle}" uploaded! Refreshing...`, "");
     renderToolsForCurrentMode();
-    setTimeout(() => scanOnlineDriveFolder(), 1500);
+    setTimeout(() => {
+      scanOnlineDriveFolder();
+      loadScriptFolderContents();
+    }, 1500);
   } catch (err) {
     setPill("uploadDriveStatus", "Upload failed: " + err.message, "err");
   }
 }
 
+/* EXECUTE TOOL */
 async function runOnlineDriveTool(tool) {
   const scriptUrl = getActiveScriptUrl();
   document.getElementById("runnerTitle").textContent = "Loading " + tool.title + "...";
@@ -484,8 +1753,6 @@ async function runOnlineDriveTool(tool) {
       const data = await res.json();
       if (data.status === "success" && data.htmlContent) {
         tool.htmlContent = data.htmlContent;
-        const titleMatch = data.htmlContent.match(/<title[^>]*>([^<]+)<\/title>/i);
-        if (titleMatch) tool.title = titleMatch[1].trim();
         await idbPut("online_tools", tool);
       }
     }
@@ -493,7 +1760,7 @@ async function runOnlineDriveTool(tool) {
 
   if (!tool.htmlContent) {
     closeToolRunner();
-    alert("Could not load this tool because it is not cached locally and Drive could not be reached.");
+    alert("Tool is not cached offline and could not be fetched right now.");
     return;
   }
 
@@ -503,76 +1770,85 @@ async function runOnlineDriveTool(tool) {
   frame.srcdoc = tool.htmlContent;
 }
 
+/* RENDER HOME SCREEN CARDS (NO .HTML MENTIONED) */
 async function renderToolsForCurrentMode() {
   const container = document.getElementById("toolsContainer");
   const countBadge = document.getElementById("toolCount");
-  const heading = document.getElementById("listHeading");
+  const sourceBadge = document.getElementById("activeSourceBadge");
+  const query = (document.getElementById("toolSearchInput").value || "").trim().toLowerCase();
 
+  let tools = [];
   if (currentMode === "offline") {
-    const folderName = localStorage.getItem("vikasOfflineFolderName") || "Offline Storage";
-    heading.textContent = `Offline Tools (${folderName})`;
-    const tools = await idbGetAll("offline_tools");
-    countBadge.textContent = tools.length;
+    const folderName = localStorage.getItem("vikasOfflineFolderName") || "Local Folder";
+    sourceBadge.textContent = folderName;
+    tools = await idbGetAll("offline_tools");
+  } else {
+    const folderName = localStorage.getItem("vikasOnlineFolderName") || "Cloud Drive";
+    sourceBadge.textContent = folderName;
+    tools = await idbGetAll("online_tools");
+  }
 
-    if (tools.length === 0) {
-      container.innerHTML = `<div class="empty-box">No offline .HTML files scanned yet. Tap <b>Select Phone Storage Folder</b> above.</div>`;
-      return;
-    }
+  tools = tools.map(t => ({
+    ...t,
+    displayName: cleanDisplayName(t.title || t.fileName)
+  }));
 
-    const grid = document.createElement("div");
-    grid.className = "tools-grid";
-    tools.forEach(t => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tool-btn-card";
-      btn.onclick = () => {
-        document.getElementById("runnerTitle").textContent = t.title;
+  if (query) {
+    tools = tools.filter(t => t.displayName.toLowerCase().includes(query));
+  }
+
+  countBadge.textContent = tools.length;
+
+  if (tools.length === 0) {
+    container.innerHTML = `<div class="empty-box">
+      No tools found.<br>
+      Tap the <b>&#9881;&#65039; Settings</b> icon in the top-right corner to scan a local folder or sync your cloud tools.
+    </div>`;
+    return;
+  }
+
+  const grid = document.createElement("div");
+  grid.className = "tools-grid";
+
+  tools.forEach(t => {
+    const initials = t.displayName
+      .split(" ")
+      .slice(0, 2)
+      .map(w => w[0] || "")
+      .join("")
+      .toUpperCase() || "T";
+
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "tool-card" + (currentMode === "offline" ? " offline-card" : "");
+
+    card.onclick = () => {
+      if (currentMode === "offline") {
+        document.getElementById("runnerTitle").textContent = t.displayName;
         const frame = document.getElementById("runnerFrame");
         frame.removeAttribute("src");
         frame.srcdoc = t.htmlContent;
         document.getElementById("runnerModal").style.display = "flex";
-      };
-      btn.innerHTML = `
-        <div>
-          <div class="tool-title">${esc(t.title)}</div>
-          <div class="tool-meta">${esc(t.relPath)}</div>
-        </div>
-        <div class="tool-run">Execute Tool Directly</div>
-      `;
-      grid.appendChild(btn);
-    });
-    container.innerHTML = "";
-    container.appendChild(grid);
-  } else {
-    const folderName = localStorage.getItem("vikasOnlineFolderName") || "Google Drive Folder";
-    heading.textContent = `Online Drive Tools (${folderName})`;
-    const tools = await idbGetAll("online_tools");
-    countBadge.textContent = tools.length;
+      } else {
+        runOnlineDriveTool({ ...t, title: t.displayName });
+      }
+    };
 
-    if (tools.length === 0) {
-      container.innerHTML = `<div class="empty-box">Tap <b>Save &amp; Scan Drive Folder .HTML Files</b> above to list tools from your Drive folder.</div>`;
-      return;
-    }
+    card.innerHTML = `
+      <div class="tool-top">
+        <div class="tool-icon">${esc(initials)}</div>
+        <div class="tool-title">${esc(t.displayName)}</div>
+      </div>
+      <div class="tool-footer">
+        <span>Open Tool</span>
+        <span>&rarr;</span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
 
-    const grid = document.createElement("div");
-    grid.className = "tools-grid";
-    tools.forEach(t => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tool-btn-card online-card";
-      btn.onclick = () => runOnlineDriveTool(t);
-      btn.innerHTML = `
-        <div>
-          <div class="tool-title">${esc(t.title)}</div>
-          <div class="tool-meta">${esc(t.fileName)}</div>
-        </div>
-        <div class="tool-run">Execute in Same Browser</div>
-      `;
-      grid.appendChild(btn);
-    });
-    container.innerHTML = "";
-    container.appendChild(grid);
-  }
+  container.innerHTML = "";
+  container.appendChild(grid);
 }
 
 function closeToolRunner() {
@@ -586,28 +1862,29 @@ function esc(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function updateNetPill() {
-  const pill = document.getElementById("netStatus");
-  const online = navigator.onLine;
-  pill.textContent = online ? "Online" : "Offline Mode";
-  pill.classList.toggle("offline", !online);
-}
-
-window.addEventListener("online", updateNetPill);
-window.addEventListener("offline", updateNetPill);
-
 (async function init() {
   await openDB();
-  updateNetPill();
+
   const savedScriptUrl = localStorage.getItem("vikasOnlineScriptUrl") || DEFAULT_SCRIPT_URL;
   document.getElementById("onlineUrlInput").value = savedScriptUrl;
   localStorage.setItem("vikasOnlineScriptUrl", savedScriptUrl);
-  setPill("onlineStatus", "Apps Script URL ready.", "");
+
+  const savedPrimary = localStorage.getItem("vikasAiPrimaryProvider") || "openrouter";
+  document.getElementById("aiPrimaryProvider").value = savedPrimary;
+  document.getElementById("openrouterKeyInput").value = localStorage.getItem("vikasOpenRouterKey") || "";
+  document.getElementById("openrouterModelInput").value = localStorage.getItem("vikasOpenRouterModel") || "openrouter/free";
+  document.getElementById("groqKeyInput").value = localStorage.getItem("vikasGroqKey") || "";
+  document.getElementById("groqModelInput").value = localStorage.getItem("vikasGroqModel") || "llama-3.3-70b-versatile";
+  document.getElementById("geminiApiKeyInput").value = localStorage.getItem("vikasGeminiApiKey") || "";
+  const savedGemModel = localStorage.getItem("vikasGeminiModel");
+  document.getElementById("geminiModelInput").value = (savedGemModel && savedGemModel !== "gemini-2.5-pro") ? savedGemModel : "gemini-3.8-flash";
+  document.getElementById("aiSystemTrainingInput").value = localStorage.getItem("vikasAiSystemTraining") || DEFAULT_AI_TRAINING;
+  updateProviderConfigView();
 
   const savedFolder = localStorage.getItem("vikasOfflineFolderName");
   const offTools = await idbGetAll("offline_tools");
   if (savedFolder && offTools.length > 0) {
-    setPill("offlineStatus", `Cached Folder "${savedFolder}": ${offTools.length} .HTML tool(s) ready`, "");
+    setPill("offlineStatus", `Cached "${savedFolder}": ${offTools.length} tool(s) ready`, "");
   }
 
   setStorageMode(currentMode);
